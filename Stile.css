@@ -1,0 +1,310 @@
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f0f4f8;
+  color: #1a202c;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 650px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.85); /* Полупрозрачный белый */
+  backdrop-filter: blur(12px);          /* Размытие фона за контейнером */
+  -webkit-backdrop-filter: blur(12px);  /* Поддержка Safari */
+  padding: 40px;
+  border-radius: 24px;                  /* Более округлые, современные углы */
+  border: 1px solid rgba(255, 255, 255, 0.6); /* Тонкая светлая рамка для объема */
+  
+  /* Многослойная глубокая тень (эффект парения) */
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 20px 40px -5px rgba(43, 108, 176, 0.15);
+  
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+/* Заголовки */
+h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  /* Градиентный текст вместо обычного цвета */
+  background: linear-gradient(135deg, #1d4ed8, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.container > p {
+  font-size: 16px;
+  color: #475569; /* Сделали цвет более глубоким и читаемым */
+  text-align: center;
+  margin-bottom: 35px;
+  font-weight: 600; /* Добавили плотности буквам */
+  letter-spacing: 0.3px; /* Слегка раздвинули буквы для премиального вида */
+}
+
+/* Блок каждого вопроса */
+.question {
+  background: rgba(248, 250, 252, 0.6); /* Облегченный фон */
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s ease;
+}
+
+.question h3 {
+  font-size: 19px;
+  color: #1e293b;
+  margin-top: 0;
+  margin-bottom: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+}
+
+/* Обертка для варианта ответа (превращаем в красивую кнопку) */
+.question label {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px; /* Чуть более округлые углы под стать контейнеру */
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  
+  /* Тюнинг самого текста ответов */
+  font-size: 16px;
+  font-weight: 600; /* Сделали текст полужирным, четким и уверенным */
+  color: #1e293b;   /* Насыщенный темно-сланцевый цвет вместо блеклого серого */
+  line-height: 1.4;
+  
+  /* Мягкая внутренняя тень для объема */
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+/* Убираем теги <br>, так как мы сделали flex-блоки */
+.question br {
+  display: none;
+}
+
+/* Скрываем стандартный круглый радио-кружок */
+.question input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #cbd5e0;
+  border-radius: 50%;
+  margin-right: 12px;
+  background-color: #fff;
+  display: inline-grid;
+  place-content: center;
+  transition: all 0.15s ease-in-out;
+  flex-shrink: 0; /* Чтобы кружок не сжимался на длинных текстах */
+}
+.question:hover {
+  transform: translateY(-2px);
+}
+
+/* Точка внутри кастомного радио-кружка при выборе */
+.question input[type="radio"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 0.15s transform ease-in-out;
+  background-color: #ffffff;
+}
+
+/* --- СВЕТОВЫЕ ЭФФЕКТЫ (ХОВЕРЫ И ВЫБОР) --- */
+
+/* Эффект наведения на вариант ответа */
+.question label:hover {
+  border-color: #a78bfa; /* Фиолетовая рамка при наведении в тон градиента */
+  background-color: #f5f3ff; /* Нежно-лавандовый фон */
+  color: #6d28d9; /* Сам текст при наведении тоже становится сочным фиолетовым */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.08);
+}
+
+/* Стиль ВСЕЙ КНОПКИ, когда радио-кнопка внутри неё выбрана */
+.question label:has(input[type="radio"]:checked) {
+  border-color: #2563eb;
+  background-color: #eff6ff;
+  color: #1e40af; /* Глубокий синий цвет текста для выбранного ответа */
+  font-weight: 700; /* Делаем текст еще жирнее, чтобы выделить выбор */
+}
+
+/* Стиль самого КРУЖКА, когда он выбран */
+.question input[type="radio"]:checked {
+  border-color: #3182ce;
+  background-color: #3182ce;
+}
+
+/* Проявляем точку внутри кружка при выборе */
+.question input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+/* Кнопка-ссылка "Показать правильные ответы" */
+a[href="results.html"] {
+  display: block;
+  text-align: center;
+  background: #3182ce;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 30px;
+  transition: background 0.2s ease-in-out, transform 0.1s ease-in-out;
+}
+
+a[href="results.html"]:hover {
+  background: #2b6cb0;
+}
+
+a[href="results.html"]:active {
+  transform: scale(0.98);
+}
+#submit-btn {
+  display: block;
+  width: 100%;
+  
+  /* Яркий, сочный градиент в тон заголовка */
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; /* Строгий и вовлекающий стиль текста */
+  margin-top: 30px;
+  cursor: pointer;
+  
+  /* Плотная цветная тень, создающая эффект объема */
+  box-shadow: 0 4px 15px rgba(124, 58, 237, 0.35);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+
+#submit-btn:hover {
+  /* Градиент становится еще ярче */
+  background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+  
+  /* Усиливаем неоновое свечение вокруг кнопки */
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.5);
+  transform: translateY(-2px); /* Кнопка маняще приподнимается */
+}
+#submit-btn:active {
+  transform: translateY(1px); /* Кнопка физически утапливается */
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.4);
+}
+
+/* Блок с результатом */
+#submit-btn:disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+}
+/* Классы для JS: правильный и неправильный ответы */
+.question label.correct-answer {
+  border-color: #48bb78 !important;
+  background-color: #f0fff4 !important;
+  color: #22543d;
+}
+
+.question label.wrong-answer {
+  border-color: #f56565 !important;
+  background-color: #fff5f5 !important;
+  color: #742a2a;
+}
+#reset-btn {
+  display: block;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.7); /* Полупрозрачный белый под стиль стекла */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  
+  /* Создаем стильную цветную рамку через градиент */
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, #2563eb, #7c3aed) 1;
+  
+  color: #2563eb; /* Сине-фиолетовый цвет текста */
+  padding: 14px 24px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase; /* Делаем текст строгим и аккуратным */
+  margin-top: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Эффект при наведении курсора */
+#reset-btn:hover {
+  /* При наведении кнопка полностью заливается градиентом */
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #ffffff; /* Текст становится белым */
+  border-image: linear-gradient(135deg, #2563eb, #7c3aed) 1;
+  
+  /* Добавляем мягкое неоновое свечение в цвет заголовка */
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+  transform: translateY(-2px);
+}
+
+
+/* Эффект при самом клике */
+#reset-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.2);
+}
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1a202c;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  /* Настройка градиента (используем 3 сочных цвета) */
+  background: linear-gradient(-45deg, #12c3f0, #178ff1, #0b41f1);
+  background-size: 400% 400%;
+  
+  /* Запуск бесконечной анимации на 15 секунд */
+  animation: gradientBg 15s ease infinite;
+}
+
+/* Анимация плавного сдвига градиента */
+@keyframes gradientBg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

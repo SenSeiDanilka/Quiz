@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Stile.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Викторина: Проверь свои знания!</h1>
+        <p>Ответьте на вопросы ниже:</p>
+
+        <form>
+            <div class="question">
+                <h3>1. Где нарисованы все фоны для игры или анимации?</h3>
+                <label>
+                    <input type="radio" name="q1" value="a" required> На Сцене
+                </label><br>
+                <label>
+                    <input type="radio" name="q1" value="b"> В Рюкзаке
+                </label><br>
+                <label>
+                    <input type="radio" name="q1" value="c"> В Звуках
+                </label><br>
+                <label>
+                    <input type="radio" name="q1" value="d"> В Блокноте
+                </label>
+            </div>
+            <div class="question">
+                <h3>2. Какой блок нужен, чтобы действия выполнялось бесконечно?</h3>
+                <label>
+                    <input type="radio" name="q2" value="a" required>  Если
+                </label><br>
+                <label>
+                    <input type="radio" name="q2" value="b"> Всегда
+                </label><br>
+                <label>
+                    <input type="radio" name="q2" value="c"> Повтори 10 раз
+                </label><br>
+                <label>
+                    <input type="radio" name="q2" value="d"> Ложь
+                </label>
+            </div>
+            <div class="question">
+                <h3>3. Что нужно дать роботу, чтобы он ожил и выполнил задачу?</h3>
+                <label>
+                    <input type="radio" name="q3" value="a" required> Учебник
+                </label><br>
+                <label>
+                    <input type="radio" name="q3" value="b"> Инструмент 
+                </label><br>
+                <label>
+                    <input type="radio" name="q3" value="c">  Програма(Код) 
+                </label><br>
+                <label>
+                    <input type="radio" name="q3" value="d"> Динамик 
+                </label>
+            </div>
+
+            <button type="button" id="submit-btn">Проверить ответы</button>
+            <button type="button" id="reset-btn" style="display: none;">Начать заново</button>
+        </form>
+        <!-- Сюда скрипт выведет финальный счет -->
+        <div id="result-score" style="display: none;"></div>
+        </form>
+    </div>
+    <script src="Script1.js"></script>
+</body>
+</html>
